@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Run Mirrool Creek Systems browser engines.">
+  <meta name="theme-color" content="#0b1020">
+  <title>Engines | Mirrool Creek Systems</title>
+  <link rel="stylesheet" href="/website/mirrool/assets/styles.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap nav-wrap">
+      <a class="brand" href="/website/mirrool/">
+        <span class="brand-mark">MCS</span>
+        <span class="brand-copy"><strong>Mirrool Creek Systems</strong><small>Software and systems engineering</small></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+        <a href="/website/mirrool/">Home</a><a href="/website/mirrool/systems/">Systems</a><a href="/website/mirrool/engines/" aria-current="page">Engines</a><a href="/website/mirrool/architecture/">Architecture</a><a href="/website/mirrool/about/">About</a>
+        <button class="theme-toggle" id="themeToggle" type="button">Dark mode</button>
+      </nav>
+    </div>
+  </header>
+
+<main id="main">
+
+<section class="section">
+  <div class="wrap">
+    <p class="eyebrow">Working engines</p>
+    <h1>Browser engines</h1>
+    <p class="lede">Small executable systems that run entirely in your browser. They require no server, API, framework, account or external dependency.</p>
+
+    <div class="engine-tabs reveal" role="tablist">
+      <button class="engine-tab active" data-engine="dal-engine" type="button">DAL Decision</button>
+      <button class="engine-tab" data-engine="temporal-engine" type="button">Temporal State</button>
+      <button class="engine-tab" data-engine="ledger-engine" type="button">Provenance Ledger</button>
+      <button class="engine-tab" data-engine="reach-engine" type="button">Reachability</button>
+    </div>
+
+    <div class="engine-shell reveal">
+      <section class="engine-panel" id="dal-engine">
+        <div class="engine-head"><div><p class="eyebrow">Engine 01</p><h3>DAL Decision Engine</h3></div><span class="engine-badge">Deterministic</span></div>
+        <div class="engine-grid">
+          <form class="engine-form" id="dalForm">
+            <label>Authority<select id="dalAuthority"><option value="confirmed">Confirmed</option><option value="uncertain">Uncertain</option><option value="absent">Absent</option></select></label>
+            <label>Evidence quality<input id="dalEvidence" type="range" min="0" max="100" value="72"><output id="dalEvidenceOut">72</output></label>
+            <label>Reversibility<input id="dalReversibility" type="range" min="0" max="100" value="75"><output id="dalReversibilityOut">75</output></label>
+            <label>Material unknowns<select id="dalUnknowns"><option value="no">No</option><option value="yes">Yes</option></select></label>
+            <button class="button primary full" type="submit">Evaluate</button>
+          </form>
+          <div class="engine-output" id="dalOutput">
+            <span class="note">Decision</span><strong class="engine-state hold">HOLD</strong><p class="reason">Run the engine to evaluate the declared state.</p><dl class="trace" id="dalTrace"></dl>
+          </div>
+        </div>
+      </section>
+
+      <section class="engine-panel" id="temporal-engine" hidden>
+        <div class="engine-head"><div><p class="eyebrow">Engine 02</p><h3>Temporal State Engine</h3></div><span class="engine-badge">Persistent local state</span></div>
+        <div class="engine-grid">
+          <form class="engine-form" id="temporalForm">
+            <label>Event label<input id="temporalLabel" type="text" value="Sensor observation"></label>
+            <label>Event time<input id="eventTime" type="number" min="0" value="10"></label>
+            <label>Knowledge time<input id="knowledgeTime" type="number" min="0" value="12"></label>
+            <label>Confidence<input id="temporalConfidence" type="range" min="0" max="100" value="80"><output id="temporalConfidenceOut">80</output></label>
+            <button class="button primary full" type="submit">Admit observation</button>
+          </form>
+          <div class="engine-output">
+            <p id="temporalStatus">No observations admitted yet.</p>
+            <ol class="log" id="temporalLog"></ol>
+            <button class="button secondary full" id="clearTemporal" type="button">Clear local log</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="engine-panel" id="ledger-engine" hidden>
+        <div class="engine-head"><div><p class="eyebrow">Engine 03</p><h3>Provenance Ledger</h3></div><span class="engine-badge">Append-only demo</span></div>
+        <div class="engine-grid">
+          <form class="engine-form" id="ledgerForm">
+            <label>Actor<input id="ledgerActor" type="text" value="operator"></label>
+            <label>Action<input id="ledgerAction" type="text" value="approved test state"></label>
+            <label>Authority reference<input id="ledgerAuthority" type="text" value="MCS-DEMO-001"></label>
+            <button class="button primary full" type="submit">Append record</button>
+          </form>
+          <div class="engine-output">
+            <p id="ledgerSummary">0 records. Chain head: 00000000.</p>
+            <div class="record-list" id="ledgerList"></div>
+            <div class="card-actions">
+              <button class="button small secondary" id="exportLedger" type="button">Export JSON</button>
+              <button class="button small secondary" id="clearLedger" type="button">Reset ledger</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="engine-panel" id="reach-engine" hidden>
+        <div class="engine-head"><div><p class="eyebrow">Engine 04</p><h3>Reachability Engine</h3></div><span class="engine-badge">Constraint path</span></div>
+        <div class="engine-grid">
+          <form class="engine-form" id="reachForm">
+            <label>Authority confirmed<select id="reachAuthority"><option value="yes">Yes</option><option value="no">No</option></select></label>
+            <label>Hard block present<select id="reachBlock"><option value="no">No</option><option value="yes">Yes</option></select></label>
+            <label>Continuation cost<input id="reachCost" type="range" min="0" max="100" value="40"><output id="reachCostOut">40</output></label>
+            <label>Continuation benefit<input id="reachBenefit" type="range" min="0" max="100" value="70"><output id="reachBenefitOut">70</output></label>
+            <button class="button primary full" type="submit">Evaluate reachability</button>
+          </form>
+          <div class="engine-output" id="reachOutput">
+            <span class="note">State</span><strong class="engine-state hold">UNTESTED</strong><p class="reason">Run the engine to inspect the continuation.</p><dl class="trace" id="reachTrace"></dl>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <p class="note">Demonstration boundary: these engines are intentionally small public examples. They illustrate executable rules and state transitions but do not replace the complete production systems.</p>
+  </div>
+</section>
+
+</main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <strong>Mirrool Creek Systems</strong>
+        <p>Software and systems engineering by Adamson Institute Pty Ltd.</p>
+      </div>
+      <div class="footer-links">
+        <a href="/website/mirrool/systems/">Systems</a>
+        <a href="/website/mirrool/engines/">Engines</a>
+        <a href="/website/mirrool/about/">About</a>
+      </div>
+    </div>
+  </footer>
+
+<script src="/website/mirrool/assets/site.js" defer></script>
+</body>
+</html>

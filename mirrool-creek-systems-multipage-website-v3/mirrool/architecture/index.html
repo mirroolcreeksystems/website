@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Mirrool Creek Systems architecture.">
+  <meta name="theme-color" content="#0b1020">
+  <title>Architecture | Mirrool Creek Systems</title>
+  <link rel="stylesheet" href="/website/mirrool/assets/styles.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap nav-wrap">
+      <a class="brand" href="/website/mirrool/">
+        <span class="brand-mark">MCS</span>
+        <span class="brand-copy"><strong>Mirrool Creek Systems</strong><small>Software and systems engineering</small></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+        <a href="/website/mirrool/">Home</a><a href="/website/mirrool/systems/">Systems</a><a href="/website/mirrool/engines/">Engines</a><a href="/website/mirrool/architecture/" aria-current="page">Architecture</a><a href="/website/mirrool/about/">About</a>
+        <button class="theme-toggle" id="themeToggle" type="button">Dark mode</button>
+      </nav>
+    </div>
+  </header>
+
+<main id="main">
+
+<section class="section">
+  <div class="wrap">
+    <p class="eyebrow">Architecture</p>
+    <h1>Governed system flow.</h1>
+    <p class="lede">The public architecture keeps observation, authority, simulation and physical action separate. Select a stage to inspect the role it plays.</p>
+    <div class="pathway reveal">
+      <button class="path-node selected" data-node="observe" type="button">Observe</button><span class="path-arrow">-&gt;</span>
+      <button class="path-node" data-node="govern" type="button">Govern</button><span class="path-arrow">-&gt;</span>
+      <button class="path-node" data-node="simulate" type="button">Simulate</button><span class="path-arrow">-&gt;</span>
+      <button class="path-node" data-node="act" type="button">Act</button>
+      <div class="path-detail" id="pathDetail"><strong>Observe</strong><p>Admit observations with source, time, confidence and provenance before they can affect canonical state.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-muted">
+  <div class="wrap">
+    <div class="section-head"><div><p class="eyebrow">Design principles</p><h2>Capability is not connectivity.</h2></div><p>External services may improve knowledge, collaboration or distribution, but core capability should remain independently executable where practicable.</p></div>
+    <div class="info-grid">
+      <article class="info-box"><h3>Local sovereignty</h3><p>Core execution should not silently depend on a remote licence server, cloud optimiser or proprietary data service.</p></article>
+      <article class="info-box"><h3>Explicit time</h3><p>World time, observation time, knowledge time and simulation time remain distinct.</p></article>
+      <article class="info-box"><h3>Auditable state</h3><p>State transitions carry provenance, authority and deterministic replay information.</p></article>
+      <article class="info-box"><h3>Governed action</h3><p>Simulation success does not itself authorise physical intervention.</p></article>
+    </div>
+  </div>
+</section>
+
+</main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <strong>Mirrool Creek Systems</strong>
+        <p>Software and systems engineering by Adamson Institute Pty Ltd.</p>
+      </div>
+      <div class="footer-links">
+        <a href="/website/mirrool/systems/">Systems</a>
+        <a href="/website/mirrool/engines/">Engines</a>
+        <a href="/website/mirrool/about/">About</a>
+      </div>
+    </div>
+  </footer>
+
+<script src="/website/mirrool/assets/site.js" defer></script>
+</body>
+</html>

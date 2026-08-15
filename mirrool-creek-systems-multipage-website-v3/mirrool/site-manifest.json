@@ -1,0 +1,23 @@
+{
+  "version": "3.0.0",
+  "base_url": "https://mirroolcreeksystems.github.io/website/mirrool/",
+  "pages": [
+    "/",
+    "/systems/",
+    "/engines/",
+    "/architecture/",
+    "/about/",
+    "/systems/dal/",
+    "/systems/temporal-engineering/",
+    "/systems/power-twin/",
+    "/systems/haim/",
+    "/systems/rsqs/",
+    "/systems/digital-dual/"
+  ],
+  "engines": [
+    "DAL Decision Engine",
+    "Temporal State Engine",
+    "Provenance Ledger",
+    "Reachability Engine"
+  ]
+}
